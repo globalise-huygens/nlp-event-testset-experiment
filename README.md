@@ -30,5 +30,6 @@ A picture of the result organized by increasing f1 scores for the event class an
 | per_device_train_batch_size |    32    |
 | learning_rate               |  2e-4    |
 | weight decay                |  0.01    |
+| seed                |  23052024    |
 
 Software requirements can be found in *requirements.txt*
