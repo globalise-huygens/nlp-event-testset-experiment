@@ -1,0 +1,2 @@
+inv_nr	year	round	tokens	gold_events	predicted_events	gold_event_density	P-event	R-event	f1-event	P-none	R-none	f1-none	P-macro	R-macro	f1-macro
+1160	1647	2	2602	186	0	7.148347425057648	0	0	0	0.9285165257494236	1.0	0.9629334396173774	0.4642582628747118	0.5	0.4814667198086887
