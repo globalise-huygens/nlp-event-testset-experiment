@@ -12,7 +12,7 @@ import json
 import os
 from datetime import date
 
-set_seed(21102024)
+set_seed(23052024)
 torch.backends.cudnn.deterministic = True
 
 with open('settings.json') as json_file:
@@ -33,37 +33,17 @@ data_collator = DataCollatorForTokenClassification(tokenizer=tokenizer)
 seqeval = evaluate.load("seqeval")
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
-### add to settings, they are training args
-
 train_data, test_data = construct_datadicts(tokenizer, filepaths, testfile_names)
-#print(test_data)
-
-print()
-print()
-print()
-
-o_count = 0
-event_count = 0
-for sen in test_data['labels']:
-    for item in sen:
-        if item == 0:
-            o_count+=1
-        if item == 1:
-            event_count +=1
-print('o count ', o_count)
-print('event count ', event_count)
-print()
-print()
-print()
-
 
 train = Dataset.from_dict(train_data)
 test = Dataset.from_dict(test_data)
 
-label_list = ast.literal_eval(settings['label_list']) #read the label list as stored in settings as a list and not a string
-#settings['results'] = [] #create a space to store precision, recall and f1
+label_list = ast.literal_eval(settings['label_list'])
 
 def compute_metrics(p):
+    """
+    computes scores per eval_step and saves predictions
+    """
     predictions, labels = p
     predictions = numpy.argmax(predictions, axis=2)
 
@@ -85,9 +65,8 @@ def compute_metrics(p):
 
     results = seqeval.compute(predictions=true_predictions, references=true_labels)
 
-    #settings['results'].append({
     settings['results'] = {
-        "precision": results["overall_precision"],  #subtoken level --> naar token level --> wrs macro #predictions opslaan en terug op eigen computer evaluaten
+        "precision": results["overall_precision"],  #subtoken level
         "recall": results["overall_recall"],
         "f1": results["overall_f1"],
         "accuracy": results["overall_accuracy"],
@@ -107,15 +86,10 @@ model = AutoModelForTokenClassification.from_pretrained(
     settings['model'], num_labels=2, id2label=id2label, label2id=label2id
 )
 
-#model = BertForTokenClassification.from_pretrained(settings['model'], num_labels=2, id2label=id2label, label2id=label2id)
-
-#model = XLMRobertaForTokenClassification.from_pretrained("FacebookAI/xlm-roberta-base", num_labels=2, id2label=id2label, label2id=label2id)
-
 for param in model.parameters(): param.data = param.data.contiguous()
 
 training_args = TrainingArguments(
     output_dir="models",
-    #seed=23052024, # same seed as Sophie # does not seem to make a difference # seed is standard set to 42, there must be some other seed setting --> maybe check Urja's paper/code
     learning_rate=2e-4,
     per_device_train_batch_size=32,
     per_device_eval_batch_size=16,
@@ -128,10 +102,8 @@ training_args = TrainingArguments(
 )
 
 today = date.today()
-#now = date.now()
-#current_time = now.strftime("%H-%M")
 
-#for i in range(1, 5):
+
 trainer = Trainer(
     model=model,
     args=training_args,
