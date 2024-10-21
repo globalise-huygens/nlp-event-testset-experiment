@@ -14,7 +14,7 @@ In the future, we should evaluate on span level (an event mention can span multi
 
 ## Results
 Results for each inventory number are in their designated folder under "output/".
-The results of the complete experiment (models with the same seed run on all train/validation split) are in *result.csv*
+The results of the complete experiment (models with the same seed run on all train/validation split) are in *result.tsv*
 
 
 ### Paramaters
