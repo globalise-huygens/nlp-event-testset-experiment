@@ -1,0 +1,2 @@
+transformers==4.32.1
+evaluation==0.4.2
