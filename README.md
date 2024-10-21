@@ -15,6 +15,10 @@ In the future, we should evaluate on span level (an event mention can span multi
 ## Results
 Results for each inventory number are in their designated folder under "output/".
 The results of the complete experiment (models with the same seed run on all train/validation split) are in *result.tsv*
+A picture of the result organized by increasing f1 scores for the event class and hiding some metadata is provided underneath. 
+
+![Screenshot 2024-10-21 at 14 55 47](https://github.com/user-attachments/assets/9624fdee-8ffc-4937-a0d6-4bc99852e13e)
+
 
 
 ### Paramaters
