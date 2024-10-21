@@ -10,26 +10,6 @@ def read_settings(filepath):
 
     return(settings, tokenizer, testfile_names)
 
-
-#the following code was not needed anymore when using the function
-
-#new_predictions = []
-#zipped = zip(subtokens, predictions)
-#for tokenlist, prediction in zipped:
- #   tokens = tokenlist[1:-1]
- #   temp=[]
- #   for i, tok in enumerate(tokens):
- #       if tokens[i].startswith('##'):
- #           temp.append(prediction[i-1])
- #       else:
- #           temp.append(prediction[i])
- #   new_predictions.append(temp)
-
-
-#for tok, prediction, new_prediction in zip(subtokens[4][1:-1], settings['predictions'][4], new_predictions[4]):
- #   print(tok, prediction, new_prediction)
-
-
 def count_gold_events(tokens, gold):
     events=0
     zipped = zip(tokens, gold)

@@ -15,7 +15,7 @@ def get_filepath_list(root_path):
 
 def create_data_inventory(file_list):
     """
-
+    creates a data inventory according to filepath and filename structure of data
     """
     data_inventory = []
     for x in file_list:
@@ -83,10 +83,7 @@ def file_selection(data_inventory):
         doc_or_percentage = input('Would you like to use all of the ' + str(
             len(testfiles)) + ' documents, would you like to randomly select one of them or would you like to select a percentage of each document? Type "all", "doc" or "percentage"')
         if doc_or_percentage == 'doc':
-            for d in data_inventory:
-                if d['inv_nr'] == '1348':
-                    testfiles = d['original_filename']
-            #testfiles = random.choice(testfiles)
+            testfiles = random.choice(testfiles)
         if doc_or_percentage == 'percentage':
             percentage = input('For the ESTA data, there are ' + str(
                 len(testfiles)) + ' files available. What percentage of each doc would you like for your test data?')
@@ -155,4 +152,3 @@ if __name__ == "__main__":
     settings = file_selection(data_inv)
     print(settings)
 
-## also create more metadata output after preprocessing saying how many lines / paragraphs / scans / tokens are in the test set
