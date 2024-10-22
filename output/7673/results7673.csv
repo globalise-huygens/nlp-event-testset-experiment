@@ -1,2 +1,2 @@
-inv_nr	year	round	tokens	gold_events	predicted_events	gold_event_density	P-event	R-event	f1-event	P-none	R-none	f1-none	P-macro	R-macro	f1-macro
-7673	1716	3_ESTA	611	45	0	7.3649754500818325	0	0	0	0.9263502454991817	1.0	0.9617672047578589	0.46317512274959083	0.5	0.48088360237892946
+inv_nr	year	round	tokens	gold_events	predicted_events	gold_event_density	P-event	R-event	f1-event	f1-ev-lexicon	P-none	R-none	f1-none	P-macro	R-macro	f1-macro
+7673	1716	3_ESTA	611	45	0	7.3649754500818325	0	0	0	0.3333333333333333	0.9263502454991817	1.0	0.9617672047578589	0.46317512274959083	0.5	0.48088360237892946

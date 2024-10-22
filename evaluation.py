@@ -57,6 +57,20 @@ predictions = [item for row in interpolated_predictions for item in row]
 gold = [item for row in interpolated_gold for item in row]
 confusion_matrix = mtr.confusion_matrix(gold, predictions, labels=['O', 'I-event'])
 
+
+lex_tokens = parse_lexicon("lexicon_v3.csv")
+lexical_base = label_with_lexicon(lex_tokens, tokens)
+lex_precision, lex_recall, lex_f1 = evaluate_baseline(lexical_base, gold)
+df_lexlabels = pd.DataFrame()
+df_lexlabels['tokens'] = tokens
+df_lexlabels['labels'] = lexical_base
+df_lexlabels['gold'] = gold
+df_lexlabels.to_csv('output/'+INV_NR+'/'+'lexical_baseline'+str(settings['metadata'][0]['inv_nr'])+'.csv', sep='\t', index=False)
+d = {'lex_precision': lex_precision, 'lex_recall': lex_recall, 'lex_f1': lex_f1}
+df_lexresults = pd.DataFrame(d, index=[0])
+df_lexresults.to_csv('output/'+INV_NR+'/'+'baseline_results'+str(settings['metadata'][0]['inv_nr'])+'.csv', sep='\t', index=False)
+
+
 cm_display = mtr.ConfusionMatrixDisplay(confusion_matrix=confusion_matrix)
 cm_display.plot()
 plt.savefig('output/'+INV_NR+'/confusion_matrix'+INV_NR+'.png')
