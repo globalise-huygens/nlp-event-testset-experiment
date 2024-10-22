@@ -19,7 +19,8 @@ A picture of the result organized by increasing f1 scores for the event class an
 
 ![Screenshot 2024-10-21 at 14 55 47](https://github.com/user-attachments/assets/9624fdee-8ffc-4937-a0d6-4bc99852e13e)
 
-
+## Future steps
+This experiment can be elaborated on by running i) different seeds; ii) different models; iii) different hyperparamaters 
 
 ### Paramaters
 
