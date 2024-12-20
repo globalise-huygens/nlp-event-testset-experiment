@@ -21,6 +21,7 @@ A picture of the result organized by increasing f1 scores for the event class an
 
 ## Future steps
 This experiment can be elaborated on by running i) different seeds; ii) different models; iii) different hyperparamaters 
+For the follow-up, see https://github.com/globalise-huygens/nlp-binary-event-detection-models
 
 ### Paramaters
 
